@@ -1,0 +1,57 @@
+{
+ "created_unix": 1793663167,
+ "simulation": {
+  "name": "TNG100-1",
+  "hubble_h": 0.6774,
+  "initial_snapshot": 78,
+  "target_snapshot": 84,
+  "initial_redshift": 0.2977,
+  "target_redshift": 0.1973,
+  "box_size_ckpc_h": 75000.0
+ },
+ "sample_selection": {
+  "require_subhalo_flag": true,
+  "min_stellar_mass_msun": 1000000000.0,
+  "min_star_particles": 100,
+  "initial_ssfr_min_per_yr": 1e-11
+ },
+ "cutflow": [
+  {
+   "cut": "all subhalos",
+   "remaining": 4605119
+  },
+  {
+   "cut": "SubhaloFlag == 1",
+   "remaining": 4595552
+  },
+  {
+   "cut": "M* >= 1e+09 Msun",
+   "remaining": 20133
+  },
+  {
+   "cut": ">= 100 star particles",
+   "remaining": 20133
+  },
+  {
+   "cut": "sSFR >= 1e-11 /yr",
+   "remaining": 16252
+  }
+ ],
+ "tracking_status_counts": {
+  "ok": 15915,
+  "merged": 307,
+  "not_in_tree": 19,
+  "skipped_target_snapshot": 11
+ },
+ "n_rows": 16252,
+ "runtime_seconds": 930.6,
+ "environment": {
+  "python": "3.11.4",
+  "numpy": "1.24.3",
+  "pandas": "2.0.3",
+  "h5py": "3.9.0",
+  "illustris_python_path": "/home/tnguser/illustris_python",
+  "cpu_count": 56
+ },
+ "sha256": "df3ba6ade14ae869b6c23c7933dce37d346c129d67137ab8cce1b26e877b3a5e"
+}

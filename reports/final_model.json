@@ -1,0 +1,49 @@
+{
+  "model": "average of the predicted probabilities of HistGradientBoosting and MLP",
+  "inputs": [
+    "log_mass",
+    "log_ssfr",
+    "log_gas_fraction",
+    "log_size",
+    "log_halo_mass",
+    "log_bh_mass",
+    "log_bh_growth",
+    "no_black_hole",
+    "is_central",
+    "log_kinetic_energy",
+    "log_thermal_energy",
+    "kinetic_mode_on",
+    "kinetic_share",
+    "host_distance_r200",
+    "log_neighbours_1000",
+    "log_neighbours_2000",
+    "log_massive_neighbour_dist"
+  ],
+  "settings": {
+    "hgb": {
+      "learning_rate": 0.040688783523676726,
+      "max_leaf_nodes": 9,
+      "min_samples_leaf": 29,
+      "l2_regularization": 5.415752934570368,
+      "max_features": 0.5563521695725953,
+      "class_weight": null
+    },
+    "mlp": {
+      "n_layers": 2,
+      "width_1": 72,
+      "width_2": 16,
+      "alpha": 6.533043849570871e-05,
+      "learning_rate_init": 0.002940310968140527,
+      "batch_size": 64
+    }
+  },
+  "random_seed": 20261102,
+  "calibration": "none (isotonic correction did not lower the Brier score)",
+  "thresholds": {
+    "balanced_best_f1": 0.3173,
+    "alert_recall_80": 0.2259
+  },
+  "nested_cv_average_precision": 0.7453,
+  "nested_cv_spread": 0.035,
+  "test_set": "final model not scored yet: scored once in notebook 18; used once before, for a fixed random forest in notebook 05"
+}

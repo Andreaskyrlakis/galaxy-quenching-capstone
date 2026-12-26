@@ -1,0 +1,10 @@
+galaxies scored,source,galaxies,quenched,quenched share,average precision,times chance,ROC-AUC,Brier,recall at balanced,precision at balanced,few quenched,average precision low,average precision high,recall at alert,precision at alert
+all,"test set, frozen model (notebook 18)",3183,201,0.0631,0.7005,11.0934,0.959,0.0321,0.6766,0.5837,False,0.6161,0.7687,0.751,0.505
+centrals,"test set, frozen model (notebook 18)",2222,56,0.0252,0.6091,24.1675,0.9658,0.0149,0.5893,0.569,False,,,,
+satellites,"test set, frozen model (notebook 18)",961,145,0.1509,0.7371,4.8852,0.9183,0.0719,0.7103,0.5886,False,,,,
+log M* below 9.5,"test set, frozen model (notebook 18)",1415,68,0.0481,0.7055,14.6808,0.9725,0.0242,0.6618,0.6338,False,,,,
+log M* 9.5 to 10.0,"test set, frozen model (notebook 18)",940,45,0.0479,0.7787,16.2672,0.9687,0.0205,0.6889,0.6739,False,,,,
+log M* 10.0 to 10.5,"test set, frozen model (notebook 18)",538,28,0.052,0.6773,13.0147,0.9539,0.0311,0.75,0.4667,False,,,,
+log M* 10.5 to 11.0,"test set, frozen model (notebook 18)",231,47,0.2035,0.7285,3.5803,0.8871,0.0966,0.6596,0.6327,False,,,,
+log M* 11.0 and above,"test set, frozen model (notebook 18)",59,13,0.2203,0.5315,2.4124,0.6739,0.1622,0.6154,0.3636,True,,,,
+all (training),nested CV and out-of-part probabilities (notebook 14),12732,804,0.0631,0.7453,11.8024,,0.0285,0.7239,0.6606,,,,0.7998,0.584

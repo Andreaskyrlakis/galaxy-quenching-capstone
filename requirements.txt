@@ -1,0 +1,24 @@
+# Packages for notebooks 00 to 08, 10, 13, 17 to 19 and 21, and for tests/.
+# Notebooks 17 and 18 also need the model file that notebook 14 writes (see requirements-extra.txt).
+# Versions pinned to the Nuvolos image (Python 3.12.12), as printed by
+# notebooks/00_environment_check.ipynb.
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+nbclient==0.10.2
+ipykernel==7.1.0
+nbformat==5.10.4
+ipython==9.8.0
+joblib==1.5.2
+jinja2==3.1.6
+pillow==12.0.0
+requests==2.32.5
+
+# Only needed to run the tests in tests/ (not preinstalled in Nuvolos).
+pytest>=8.0
+
+# The extraction step (src/tng_extraction.py) runs only in the TNG JupyterLab and
+# uses its preinstalled packages: Python 3.11.4, numpy 1.24.3,
+# h5py 3.9.0, pandas 2.0.3, illustris_python (bundled in /home/tnguser/illustris_python).

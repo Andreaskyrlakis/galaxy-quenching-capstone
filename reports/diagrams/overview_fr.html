@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet galaxies en une page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f1e;--bg2:#121834;--ink:#e9ecf6;--dim:#a6aecb;--line:#2a3360;--blue:#6fa3d6;--red:#e0475c;--gold:#f1d38a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans",sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:18px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.dim{color:var(--dim)}
+.red{color:var(--red)}.blue{color:var(--blue)}
+.scroll{overflow-x:auto;display:flex;gap:10px;padding-block:6px}
+nav.scroll{position:sticky;top:0;z-index:2;background:#0b0f1ef0;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.figs div{padding:12px 10px 4px 0}
+.figs b{display:block;font:800 30px/1.1 Sora,sans-serif}
+.figs span{font-size:14px;color:var(--dim)}
+svg{display:block;width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.alt .step{background:#0e1430}
+.step small{display:block;color:var(--dim);font-size:13px;margin-bottom:4px}
+.step.key{border:2px solid var(--red)}
+.step.held{border:2px dashed var(--dim)}
+.where{display:inline-block;font-size:13px;color:var(--bg);background:var(--dim);border-radius:4px;padding:1px 7px;margin:4px 0 10px}
+.where.nuv{background:var(--blue)}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar{height:16px;background:var(--line);border-radius:3px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:3px}
+.bar i.r{background:var(--red)}.bar i.g{background:#68719a}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.plate{position:relative}
+.plate .line{position:absolute;top:0;bottom:0;border-left:2px dashed var(--gold)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:3px 0}
+.cv span{height:26px;padding:0 6px;background:var(--line);border-radius:3px;font-size:12px;text-align:center;line-height:26px;color:var(--dim)}
+.cv span.s{background:var(--red);color:#fff}
+.split{display:flex;height:40px;border-radius:6px;overflow:hidden;font-size:14px;margin:8px 0}
+.split div{display:flex;align-items:center;justify-content:center;padding:0 14px}
+.say{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.say li{font-size:18px;padding:12px 14px;border-left:3px solid var(--red);background:var(--bg2)}
+footer{font-size:14px;color:var(--dim)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in hero">
+  <div>
+   <h1>Je devine quelles galaxies vont s'éteindre, 12 fois mieux que le hasard</h1>
+   <p class="lead">Dans la simulation IllustrisTNG100-1, je regarde une galaxie qui fabrique encore des étoiles (snapshot 78) et je prédis si elle aura arrêté environ <b>1 milliard d'années plus tard</b> (snapshot 84).</p>
+   <div class="figs">
+    <div><b>15 915</b><span>galaxies suivies</span></div>
+    <div><b class="red">6,3 %</b><span>s'éteignent (1 005)</span></div>
+    <div><b>0,745</b><span>ma note (AP), hasard 0,063</span></div>
+    <div><b>0,731</b><span>à une autre époque</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 560 330" role="img" aria-label="Une galaxie bleue au snapshot 78 devient rouge au snapshot 84">
+   <defs>
+    <radialGradient id="gb"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#bcd8f5"/><stop offset=".6" stop-color="#4a7ba6" stop-opacity=".7"/><stop offset="1" stop-color="#4a7ba6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gr"><stop offset="0" stop-color="#fff4e8"/><stop offset=".3" stop-color="#f0a0a0"/><stop offset=".65" stop-color="#b0172f" stop-opacity=".6"/><stop offset="1" stop-color="#b0172f" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g fill="#fff" opacity=".55"><circle cx="40" cy="40" r="1.2"/><circle cx="130" cy="290" r="1"/><circle cx="250" cy="30" r="1.4"/><circle cx="510" cy="60" r="1"/><circle cx="470" cy="300" r="1.3"/><circle cx="330" cy="270" r="1"/><circle cx="20" cy="200" r="1"/><circle cx="545" cy="180" r="1.1"/><circle cx="200" cy="110" r=".9"/><circle cx="380" cy="90" r="1"/></g>
+   <g transform="translate(120 150) rotate(-25)"><ellipse rx="95" ry="38" fill="url(#gb)"/><ellipse rx="70" ry="20" fill="none" stroke="#9cc3ea" stroke-opacity=".5" stroke-width="2"/><ellipse rx="44" ry="12" fill="none" stroke="#cfe4f8" stroke-opacity=".5" stroke-width="2"/></g>
+   <g transform="translate(440 150) rotate(-25)"><ellipse rx="80" ry="52" fill="url(#gr)"/></g>
+   <g stroke="#68719a" stroke-width="2" fill="#68719a"><line x1="225" y1="150" x2="345" y2="150" stroke-dasharray="6 6"/><path d="M345 143 L358 150 L345 157 Z" stroke="none"/></g>
+   <g font-family="IBM Plex Sans,sans-serif" font-size="15" fill="#e9ecf6" text-anchor="middle">
+    <text x="120" y="250" font-weight="600">snapshot 78 · z = 0,30</text><text x="120" y="270" fill="#a6aecb">je mesure 17 nombres</text>
+    <text x="440" y="250" font-weight="600">snapshot 84 · z = 0,20</text><text x="440" y="270" fill="#a6aecb">sSFR &lt; 10⁻¹¹ par an ?</text>
+    <text x="290" y="135" fill="#a6aecb">1,02 milliard d'années</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#chemin">Le chemin</a><a href="#cible">La cible</a><a href="#note">Noter sans tricher</a><a href="#modeles">Les modèles</a><a href="#pourquoi">Pourquoi</a><a href="#trou-noir">Le trou noir</a><a href="#oral">À dire</a>
+</nav>
+
+<section class="band" id="chemin"><div class="in">
+ <h2>Le chemin, de la simulation au rapport</h2>
+ <p class="dim">Deux ordinateurs : les serveurs TNG (on ne peut pas télécharger 443 Go), puis Nuvolos pour tout le reste.</p>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band alt" id="cible"><div class="in two">
+ <div>
+  <h2>La cible : s'éteint-elle en 1 milliard d'années ?</h2>
+  <p>Je prends la galaxie au <b>snapshot 78</b> et je la suis, pas à pas, dans l'arbre des fusions (SubLink) jusqu'au <b>snapshot 84</b>.</p>
+  <p>Elle est « éteinte » si elle fabrique moins de 10⁻¹¹ de sa masse en étoiles par an (sSFR &lt; 10⁻¹¹).</p>
+  <p class="dim">Les entrées sont mesurées seulement à 78 : 9 de base (masse, gaz, sSFR, halo, centrale ou satellite, taille, trou noir) + 4 sur l'énergie du trou noir + 4 sur le voisinage = 17.</p>
+ </div>
+ <div>
+  <h3>Combien de galaxies à chaque filtre</h3>
+  <p class="dim">Au départ : 4 605 119 objets dans le catalogue du snapshot 78.</p>
+  <div id="funnel"></div>
+ </div>
+</div></section>
+
+<section class="band" id="note"><div class="in two">
+ <div>
+  <h2>Noter sans tricher</h2>
+  <p>Je cache <b>3 183 galaxies</b> dès le début, pour l'examen final (notebook 18). Les galaxies d'un même groupe (halo) restent ensemble : sinon, des quasi-jumelles seraient des deux côtés.</p>
+  <div class="split"><div style="width:80%;background:#2a3360">entraînement : 12 732</div><div style="width:20%;border:2px dashed #a6aecb">test : 3 183</div></div>
+  <p class="dim">Ma note est l'AP (précision moyenne) : 0,063 = deviner au hasard, 1 = parfait.</p>
+ </div>
+ <div>
+  <h3>La validation croisée imbriquée</h3>
+  <p>Je coupe l'entraînement en 5 parts (par halo). Chaque part sert une fois d'examen blanc (en rouge). Sur les 4 autres, une boucle intérieure à 3 parts choisit les réglages (grille, recherche au hasard, puis Optuna au notebook 14).</p>
+  <div id="cv"></div>
+  <p class="dim" style="margin-top:8px">La note = moyenne des 5 examens blancs ± leur écart, par exemple 0,745 ± 0,035.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="modeles"><div class="in">
+ <h2>Toutes les méthodes butent vers 0,72</h2>
+ <p>Meilleure note de chaque étape (AP en validation croisée). La ligne dorée marque 0,72.</p>
+ <div class="plate" id="ap"><div class="line" id="pl"></div></div>
+</div></section>
+
+<section class="band" id="pourquoi"><div class="in two">
+ <div>
+  <h2>Ce que le modèle regarde</h2>
+  <p class="dim">Part de l'attention du modèle (SHAP, notebook 15). Le gaz (le carburant) passe en premier.</p>
+  <div id="shap"></div>
+ </div>
+ <div>
+  <h2>Pourquoi un plafond ?</h2>
+  <p>Le modèle trouve <b>90 %</b> des galaxies qui s'éteignent vite, mais seulement <b>40 %</b> de celles qui s'éteignent tard (notebook 13). Les extinctions tardives ne se voient pas encore au snapshot 78.</p>
+  <p>Survie (notebook 16) : il sait bien <b>qui</b> va s'éteindre (C-index 0,941), moins bien <b>quand</b> (0,654).</p>
+  <p>Autre époque (notebook 17) : le modèle figé, appliqué à 72 → 78, obtient <b>0,731</b> (0,695–0,765).</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="trou-noir"><div class="in">
+ <h2>D'où vient la réponse à « pourquoi pas le trou noir ? »</h2>
+ <div class="steps" id="bh"></div>
+ <p style="margin-top:14px">En bref : le trou noir aide un peu, sans jamais décider. Une grande partie de son signal suit déjà la masse de la galaxie.</p>
+</div></section>
+
+<section class="band" id="oral"><div class="in">
+ <h2>À dire à l'oral, en 4 phrases</h2>
+ <ol class="say">
+  <li>On peut deviner assez bien quelles galaxies vont s'éteindre : 12 fois mieux que le hasard.</li>
+  <li>Ce qui compte le plus, c'est le gaz. Le trou noir aide, mais un peu seulement.</li>
+  <li>Toutes les méthodes plafonnent au même niveau, parce que les extinctions tardives ne sont pas encore visibles.</li>
+  <li>Le modèle marche aussi à une autre époque (0,731).</li>
+ </ol>
+ <p class="dim" style="margin-top:16px">À garder en tête : 0,745 a été choisi sur les mêmes parts que celles qui le mesurent, donc il est un peu optimiste. La note propre viendra du notebook 18, sur les 3 183 galaxies cachées.</p>
+</div></section>
+
+<footer class="band alt"><div class="in">
+ Chiffres tirés des notebooks 00–19 et des audits du 11 décembre 2026. Figures du rapport (en anglais) : reports/diagrams/d1 à d5.
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s);
+const steps=[
+ ["MPCDF","IllustrisTNG100-1","Catalogues des snapshots 72 à 91 et arbres des fusions (443 Go)."],
+ ["MPCDF","TNG Lab, Labs 01–05","16 252 galaxies choisies à 78, 15 915 suivies jusqu'à 84. Contrôle : 14 cas connus sur 14."],
+ ["MPCDF","4 fichiers CSV","Table principale, histoire 72–78, énergie du trou noir et voisinage, autre époque."],
+ ["Nuvolos","Notebooks 00–02","Vérifier, calculer la cible, cacher le test, regarder les données."],
+ ["Nuvolos","Notebooks 03–13","Comparer les modèles du cours et de nouvelles entrées."],
+ ["Nuvolos","Notebook 14 : modèle figé","Moyenne arbres (HGB) + réseau (MLP) : 0,745 ± 0,035.","key"],
+ ["Nuvolos","Notebooks 15–17","SHAP, survie, autre époque."],
+ ["Nuvolos","Notebook 18 : l'examen","Les 3 183 galaxies cachées, notées une seule fois.","held"],
+ ["Sortie","Rapport et jeu","Figures du notebook 19, et le jeu « Will it switch off? »."]
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step ${s[3]||''}"><span class="where ${s[0]=='Nuvolos'?'nuv':''}">${esc(s[0])}</span><h3>${esc(s[1])}</h3><div class="dim">${esc(s[2])}</div></div>`).join('');
+
+const fun=[["Vraies galaxies, ≥ 10⁹ masses solaires",20133,"g"],["Encore en train de former des étoiles",16252,"g"],["Suivies jusqu'à 84",15915,""],["S'éteignent",1005,"r"]];
+document.getElementById('funnel').innerHTML=fun.map(f=>`<div class="row"><span>${f[0]}</span><div class="bar"><i class="${f[2]}" style="width:${(f[1]/20133*100).toFixed(1)}%"></i></div><em>${f[1].toLocaleString('fr-CH')}</em></div>`).join('');
+
+document.getElementById('cv').innerHTML=[0,1,2,3,4].map(r=>`<div class="cv">${[0,1,2,3,4].map(p=>`<span class="${p==r?'s':''}">${p==r?'examen':'apprend'}</span>`).join('')}</div>`).join('');
+
+const ap=[["Hasard (toujours « non »)",.063,"nb 03","g"],["Régression logistique",.605,"nb 03/07","g"],["Arbre de décision",.538,"nb 04","g"],["k plus proches voisins",.666,"nb 04","g"],["Forêt aléatoire",.696,"nb 04","g"],["Vote de plusieurs arbres",.708,"nb 08",""],["Processus gaussien",.718,"nb 11",""],["Réseau de neurones",.719,"nb 09",""],["+ énergie du trou noir et voisinage",.721,"nb 13",""],["Modèle final : moyenne HGB + MLP",.745,"nb 14","r"]];
+const box=document.getElementById('ap');
+box.insertAdjacentHTML('beforeend',ap.map(a=>`<div class="row"><span>${a[0]} <span class="dim">· ${a[2]}</span></span><div class="bar"><i class="${a[3]}" style="width:${a[1]*100}%"></i></div><em>${a[1].toFixed(3).replace('.',',')}</em></div>`).join(''));
+const place=()=>{const b=box.querySelector('.bar');if(!b)return;const r=b.getBoundingClientRect(),o=box.getBoundingClientRect();document.getElementById('pl').style.left=(r.left-o.left+r.width*.72)+'px'};
+const ro=new ResizeObserver(place);ro.observe(box);place();
+
+const sh=[["Entrées de base (gaz, masse, halo…)",71,"g"],["Énergie du trou noir",17,""],["Voisinage",12,""]];
+document.getElementById('shap').innerHTML=sh.map(s=>`<div class="row"><span>${s[0]}</span><div class="bar"><i class="${s[2]}" style="width:${s[1]}%"></i></div><em>${s[1]} %</em></div>`).join('');
+
+const bh=[["Notebook 02","La masse du trou noir suit la masse de la galaxie (corrélation 0,89)."],["Notebooks 05–06","Avec ou sans le trou noir : +0,019, et de +0,008 à +0,028 selon les choix."],["Notebook 13","Énergie injectée et mode cinétique : 0,721, un petit pas."],["Notebook 15","17 % de l'attention du modèle, surtout pour les grosses galaxies centrales."],["Notebook de physique","En cours : compare le modèle avec la physique de la simulation.","held"]];
+document.getElementById('bh').innerHTML=bh.map(b=>`<div class="step ${b[2]||''}"><h3>${b[0]}</h3><div class="dim">${b[1]}</div></div>`).join('');
+}
+</script>
+</body>
+</html>

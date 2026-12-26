@@ -1,0 +1,44 @@
+% Diagram 3: train/test split grouped by halo, and the nested cross-validation.
+% Needs diagrams_preamble.tex. Width about 16 cm.
+% Numbers: notebook 01 (split), src/notebook_tools.py (5 outer, 3 inner grouped parts),
+% notebook 14 (Optuna, 40 trials per outer part; AP 0.745 +- 0.035).
+\begin{tikzpicture}[dg, x=1cm, y=1cm]
+  % --- (a) split -----------------------------------------------------------
+  \node[dgtitle, anchor=west] at (0,1.05) {(a) One split, grouped by host halo};
+  \draw[draw=dgGrey, fill=dgLight, line width=0.7pt] (0,0) rectangle (12,0.6);
+  \draw[draw=dgGrey, dashed, fill=white, line width=0.7pt] (12,0) rectangle (15,0.6);
+  \node at (6,0.3) {\textbf{training set:} 12,732 galaxies (80\,\%)};
+  \node at (13.5,0.3) {\textbf{test set:} 3,183};
+  \node[font=\scriptsize, text=dgGrey, align=left, anchor=north west] at (0,-0.08)
+       {all galaxies of one halo fall on the same side (0 haloes shared), so near-copies cannot leak from training to test};
+  \node[font=\scriptsize, text=dgRed, align=right, anchor=north east] at (15,-0.08)
+       {kept apart until nb 18};
+
+  % --- (b) nested CV -------------------------------------------------------
+  \begin{scope}[yshift=-1.35cm]
+    \node[dgtitle, anchor=west] at (0,0) {(b) Nested cross-validation on the training set (notebooks 07--14)};
+    \foreach \r in {1,...,5} {
+      \pgfmathsetmacro{\y}{-0.35-0.5*\r}
+      \node[anchor=east, font=\scriptsize] at (-0.05,\y+0.18) {outer \r};
+      \foreach \p in {1,...,5} {
+        \pgfmathsetmacro{\xa}{(\p-1)*1.8}
+        \ifnum\p=\r
+          \draw[draw=dgRed, fill=dgPink, line width=1.1pt] (\xa,\y) rectangle ++(1.8,0.36);
+          \node[font=\scriptsize, text=dgRed] at (\xa+0.9,\y+0.18) {score};
+        \else
+          \draw[draw=dgGrey, fill=dgLight, line width=0.6pt] (\xa,\y) rectangle ++(1.8,0.36);
+        \fi
+      }
+    }
+    \node[font=\scriptsize, text=dgGrey] at (4.5,-3.3) {5 parts grouped by halo, each part used once to score};
+
+    % inner loop for one outer part
+    \node[dgbox=5.3cm, anchor=north west] (inner) at (9.6,-0.3) {\textbf{Inner loop}, on the 4 learning parts only\\[2pt]
+      3 inner parts, again grouped by halo\\
+      tune the settings: grid or random search (nb 07--13), Optuna with 40 trials (nb 14)\\[2pt]
+      then refit on the 4 parts and score the held-out outer part};
+    \draw[dgarrow] (9.05,-0.67) -- (inner.west |- 0,-0.67);
+    \node[dgfinal=5.3cm, below=3mm of inner] (res) {\textbf{Score} = mean $\pm$ spread of AP over the 5 outer parts\\
+      final model: 0.745\,$\pm$\,0.035};
+  \end{scope}
+\end{tikzpicture}

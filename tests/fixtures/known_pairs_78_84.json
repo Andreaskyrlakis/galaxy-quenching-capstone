@@ -1,0 +1,104 @@
+{
+ "description": "Galaxies of TNG100-1 snapshot 78 traced to snapshot 84 through SubLink.",
+ "source": "Main-descendant-branch files (sublink/mdb.hdf5) downloaded from the TNG web API for 15 random star-forming galaxies (seed 0; 1 request failed with HTTP 504). Descendants agree with the API fields desc_snap/desc_sfid and were reproduced in the TNG JupyterLab (14/14).",
+ "pairs": [
+  {
+   "initial_subfind_id": 120341,
+   "descendant_subfind_id": 132265,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 181978,
+   "descendant_subfind_id": 199132,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 301317,
+   "descendant_subfind_id": 65713,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 384322,
+   "descendant_subfind_id": 403991,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 411535,
+   "descendant_subfind_id": 440338,
+   "tracking_status": "merged",
+   "steps": 6,
+   "rows_in_branch_file": 3310
+  },
+  {
+   "initial_subfind_id": 493915,
+   "descendant_subfind_id": 517954,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 496073,
+   "descendant_subfind_id": 517415,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 522580,
+   "descendant_subfind_id": 494987,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 529710,
+   "descendant_subfind_id": 543766,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 532710,
+   "descendant_subfind_id": 551200,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 567631,
+   "descendant_subfind_id": 584896,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 575123,
+   "descendant_subfind_id": 591469,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 60243,
+   "descendant_subfind_id": 80288,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  },
+  {
+   "initial_subfind_id": 612929,
+   "descendant_subfind_id": 625307,
+   "tracking_status": "ok",
+   "steps": 6,
+   "rows_in_branch_file": 22
+  }
+ ]
+}

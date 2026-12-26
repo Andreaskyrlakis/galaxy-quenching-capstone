@@ -1,0 +1,29 @@
+{
+ "created_unix": 1793881684,
+ "history": {
+  "_comment": "Lab 03: main-progenitor history 72-78, mergers at 78 and descendant at 91, for the galaxies of the main table.",
+  "first_snapshot": 72,
+  "long_target_snapshot": 91,
+  "merger_fields": [
+   "NumMergersLastGyr",
+   "NumMajorMergersLastGyr",
+   "NumMinorMergersLastGyr",
+   "NumMergersLast2Gyr",
+   "NumMajorMergersLast2Gyr",
+   "SnapNumLastMajorMerger"
+  ],
+  "batch_size": 500
+ },
+ "n_rows": 16252,
+ "snapshots_found_counts": {
+  "7": 16152,
+  "6": 31,
+  "1": 24,
+  "0": 19,
+  "2": 10,
+  "5": 8,
+  "3": 8
+ },
+ "runtime_seconds": 1591.0,
+ "sha256": "2fead3161a93404f1412767dfdfe46b314cfa732990d01631c657762f7e4df03"
+}

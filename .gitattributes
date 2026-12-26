@@ -1,0 +1,3 @@
+# Keep files byte-identical on every system, so the data checksum always matches.
+* text=auto eol=lf
+*.csv -text

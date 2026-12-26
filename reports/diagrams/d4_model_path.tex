@@ -1,0 +1,34 @@
+% Diagram 4: the modelling path, from baselines to the frozen model and its explanations.
+% Needs diagrams_preamble.tex. Width about 16 cm.
+% AP = average precision in nested CV on the training set (chance = 0.063).
+% Numbers: tab07_all_models.csv, notebooks 03-17 (audits of 11 Dec 2026), tab15 (SHAP shares).
+\begin{tikzpicture}[dg, node distance=4mm]
+  \newcommand{\dgrows}[1]{\scriptsize\begin{tabular}{@{}l@{\hspace{3pt}}r@{}}#1\end{tabular}}
+  \node[dgbox=2.7cm, anchor=north, minimum height=3.75cm] (base) at (0,0) {\textbf{Baselines}\\ nb 03--06\\[2pt]
+    \dgrows{always ``no'' & 0.063\\ logistic & 0.605\\ decision tree & 0.538\\ $k$-NN & 0.666\\
+            random forest & 0.696\\[2pt] \multicolumn{2}{@{}l@{}}{with vs without}\\
+            \multicolumn{2}{@{}l@{}}{black hole: +0.019}}};
+  \node[dgbox=2.7cm, anchor=north, minimum height=3.75cm] (fam) at (3.3,0) {\textbf{Course families}\\ nb 07--11\\[2pt]
+    \dgrows{linear, probab. & 0.605\\ trees, soft vote & 0.708\\ neural network & 0.719\\
+            Gaussian process & 0.718\\ clusters as inputs & +0.006}};
+  \node[dgbox=2.7cm, anchor=north, minimum height=3.75cm] (new) at (6.6,0) {\textbf{New inputs}\\ nb 12--13\\[2pt]
+    \dgrows{history, mergers & 0.697\\ LSTM on 72--78 & 0.682\\ BH energy + env. & 0.721}};
+  \node[dgfinal=2.7cm, anchor=north, minimum height=3.75cm] (fin) at (9.9,0) {\textbf{Final model}\\ nb 14, 17 inputs\\[2pt]
+    \dgrows{HGB, Optuna & 0.728\\ MLP, Optuna & 0.732\\ \textbf{average} & \textbf{0.745}}\\[1pt]
+    {\scriptsize $\pm$\,0.035, about 12$\times$ chance;\\ calibration checked; frozen}};
+  \node[dgexpl=2.7cm, anchor=north, minimum height=3.75cm] (exp) at (13.2,0) {\textbf{Explanations}\\ nb 15--17\\[2pt]
+    \scriptsize SHAP shares: base inputs 71\,\%, BH energy 17\,\%, environment 12\,\%; gas fraction first\\[2pt]
+    survival: C-index 0.941 (who), 0.654 (when)\\[2pt]
+    earlier period 72$\to$78: AP 0.731};
+  \draw[dgarrow] (base.east |- 0,-1.87) -- (fam.west |- 0,-1.87);
+  \draw[dgarrow] (fam.east |- 0,-1.87) -- (new.west |- 0,-1.87);
+  \draw[dgarrow] (new.east |- 0,-1.87) -- (fin.west |- 0,-1.87);
+  \draw[dgarrow] (fin.east |- 0,-1.87) -- (exp.west |- 0,-1.87);
+
+  % --- the lesson -----------------------------------------------------------
+  \node[draw=dgGrey, fill=white, rounded corners=2pt, align=left, inner sep=4pt, text width=15.85cm,
+        anchor=north west, font=\scriptsize] (lesson) at ([yshift=-4mm]base.south west)
+    {\textbf{Lesson.} Every family stops near AP 0.72: the limit is in what snapshot 78 contains, not in the method.
+     The model finds 90\,\% of the galaxies that quench early in the window but only 40\,\% of the late ones (nb 13).
+     The 0.745 was chosen on the same outer parts, so it is slightly optimistic; the test set (nb 18) gives the clean number.};
+\end{tikzpicture}

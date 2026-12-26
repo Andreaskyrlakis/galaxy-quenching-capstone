@@ -1,0 +1,18 @@
+input,mean_push,group
+log_gas_fraction,0.049001150786264235,base inputs
+log_halo_mass,0.04446910993339013,base inputs
+is_central,0.02900217327788756,base inputs
+log_ssfr,0.02517972667535395,base inputs
+log_mass,0.020392919097298526,base inputs
+kinetic_share,0.01473835262698046,black-hole energy
+host_distance_r200,0.01374313134576457,environment
+kinetic_mode_on,0.012799433212954753,black-hole energy
+log_kinetic_energy,0.012746448705450513,black-hole energy
+log_size,0.008441804677684786,base inputs
+log_neighbours_1000,0.008091031943914027,environment
+log_neighbours_2000,0.005245074295097615,environment
+log_thermal_energy,0.005206544688467597,black-hole energy
+log_massive_neighbour_dist,0.004936240279578794,environment
+log_bh_growth,0.00479081020075553,base inputs
+log_bh_mass,0.004522961503112607,base inputs
+no_black_hole,0.0014556091292467846,base inputs

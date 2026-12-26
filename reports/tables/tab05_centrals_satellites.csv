@@ -1,0 +1,11 @@
+part,galaxies,with black hole,without black hole,difference
+1,centrals,0.542,0.521,0.021
+1,satellites,0.709,0.688,0.021
+2,centrals,0.555,0.554,0.001
+2,satellites,0.7,0.673,0.028
+3,centrals,0.702,0.658,0.044
+3,satellites,0.79,0.814,-0.024
+4,centrals,0.634,0.598,0.036
+4,satellites,0.774,0.742,0.032
+5,centrals,0.434,0.41,0.024
+5,satellites,0.712,0.693,0.019

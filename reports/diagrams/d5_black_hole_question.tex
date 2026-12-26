@@ -1,0 +1,23 @@
+% Diagram 5 (optional): where the answer to "why does the black hole not help more?" comes from.
+% Kept generic on purpose: a dedicated physics notebook is still being written.
+% Needs diagrams_preamble.tex. Width about 16 cm.
+% Numbers: notebooks 02, 05, 06, 13 and 15 (audits of 11 Dec 2026).
+\begin{tikzpicture}[dg]
+  \node[dgfinal=7.4cm] (q) at (7.9,0) {\textbf{Question}\\ Black-hole feedback is thought to switch galaxies off.
+     Why do black-hole inputs add so little to the prediction?};
+  \foreach \i/\t/\b in {
+      0/{Overlap (nb 02)}/{black-hole mass follows stellar mass closely ($r = 0.89$): much of its signal is already in the other inputs},
+      1/{With / without\\ (nb 05--06)}/{same model with and without black-hole inputs: +0.019, and +0.008 to +0.028 under other choices},
+      2/{Energy inputs (nb 13)}/{injected energy and kinetic mode, plus environment: AP 0.721, a small step},
+      3/{SHAP families (nb 15)}/{black-hole energy carries 17\,\% of the mean $|\mathrm{SHAP}|$, mostly for large central galaxies}} {
+    \node[dgexpl=2.75cm, anchor=north, minimum height=2.5cm] (e\i) at (\i*3.3+1.3,-1.25) {\textbf{\t}\\[2pt] {\scriptsize \b}};
+    \draw[dgarrow] (q.south) -- (e\i.north);
+  }
+  \node[draw=dgGrey, fill=white, rounded corners=2pt, align=center, text width=15.6cm, inner sep=4pt,
+        anchor=north, font=\scriptsize] at (7.9,-4.05)
+    {\textbf{Reading.} The black hole helps a little but is never decisive: the gas fraction leads,
+     and much of the black-hole signal travels with stellar mass.};
+  \node[dgheld=2.75cm, minimum height=2.5cm, anchor=north] (e4) at (4*3.3+1.3,-1.25) {\textbf{Physics notebook}\\[2pt]
+     {\scriptsize in progress: compares the model with the feedback physics of the simulation}};
+  \draw[dgarrow, dashed] (q.south) -- (e4.north);
+\end{tikzpicture}

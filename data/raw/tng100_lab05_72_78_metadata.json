@@ -1,0 +1,76 @@
+{
+ "created_unix": 1795136868,
+ "status": "complete",
+ "simulation": {
+  "name": "TNG100-1",
+  "hubble_h": 0.6774,
+  "initial_snapshot": 72,
+  "target_snapshot": 78,
+  "initial_redshift": 0.3999269646135635,
+  "target_redshift": 0.2977,
+  "box_size_ckpc_h": 75000.0
+ },
+ "sample_selection": {
+  "require_subhalo_flag": true,
+  "min_stellar_mass_msun": 1000000000.0,
+  "min_star_particles": 100,
+  "initial_ssfr_min_per_yr": 1e-11
+ },
+ "cutflow": [
+  {
+   "cut": "all subhalos",
+   "remaining": 4685322
+  },
+  {
+   "cut": "SubhaloFlag == 1",
+   "remaining": 4675927
+  },
+  {
+   "cut": "M* >= 1e+09 Msun",
+   "remaining": 19890
+  },
+  {
+   "cut": ">= 100 star particles",
+   "remaining": 19890
+  },
+  {
+   "cut": "sSFR >= 1e-11 /yr",
+   "remaining": 16565
+  }
+ ],
+ "tracking_status_counts": {
+  "ok": 16186,
+  "merged": 354,
+  "not_in_tree": 15,
+  "skipped_target_snapshot": 10
+ },
+ "n_rows": 16565,
+ "n_scored": 16186,
+ "n_quenched": 942,
+ "quenched_share": 0.0582,
+ "inputs": [
+  "log_mass",
+  "log_ssfr",
+  "log_gas_fraction",
+  "log_size",
+  "log_halo_mass",
+  "log_bh_mass",
+  "log_bh_growth",
+  "no_black_hole",
+  "is_central",
+  "log_kinetic_energy",
+  "log_thermal_energy",
+  "kinetic_mode_on",
+  "kinetic_share",
+  "host_distance_r200",
+  "log_neighbours_1000",
+  "log_neighbours_2000",
+  "log_massive_neighbour_dist"
+ ],
+ "runtime_seconds": 857.2,
+ "versions": {
+  "numpy": "1.24.3",
+  "pandas": "2.0.3"
+ },
+ "sha256": "df2e090b55040bcfffca5dbfef431c61c73a17d59ae9e67669304b336a116329"
+}

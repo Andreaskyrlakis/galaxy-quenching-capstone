@@ -1,0 +1,10 @@
+,drop_in_average_precision
+log_gas_fraction,0.329
+log_ssfr,0.134
+log_halo_mass,0.083
+log_bh_mass,0.082
+log_mass,0.033
+log_size,0.012
+log_bh_growth,0.012
+is_central,0.009
+no_black_hole,-0.001

@@ -1,0 +1,34 @@
+% Shared preamble for the TikZ diagrams in reports/diagrams/.
+% In the report: \input{diagrams/diagrams_preamble} once, in the preamble,
+% then \input{diagrams/d1_pipeline} (etc.) inside a figure environment.
+% Colours are the ones of the notebook 19 figures (reports/figures/).
+% Every diagram stays readable in black and white: the final model has a
+% thick border, held-out data a dashed border, and colour is only a second cue.
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds,decorations.pathreplacing,shapes.geometric}
+
+\definecolor{dgRed}{HTML}{B0172F}     % quenched / final model (nb19)
+\definecolor{dgNavy}{HTML}{1F2F5C}    % explanations (nb19)
+\definecolor{dgBlue}{HTML}{4A7BA6}    % still forming stars (nb19)
+\definecolor{dgGrey}{HTML}{6B6B6B}    % borders and arrows (nb19)
+\definecolor{dgLight}{HTML}{F4F6F9}   % box fill (nb19)
+\definecolor{dgPink}{HTML}{FCF3F4}    % final-model fill (nb19)
+\definecolor{dgBand}{HTML}{EEEEEE}    % background bands
+
+\tikzset{
+  dg/.style={font=\footnotesize, >={Stealth[length=2.2mm]}},
+  dgbox/.style={draw=dgGrey, fill=dgLight, rounded corners=2pt, line width=0.7pt,
+                align=center, inner sep=3pt, text width=#1},
+  dgbox/.default=2.3cm,
+  dgfinal/.style={dgbox=#1, draw=dgRed, fill=dgPink, line width=1.6pt},
+  dgfinal/.default=2.3cm,
+  dgexpl/.style={dgbox=#1, draw=dgNavy, line width=1.0pt},
+  dgexpl/.default=2.3cm,
+  dgheld/.style={dgbox=#1, dashed, fill=white},
+  dgheld/.default=2.3cm,
+  dgarrow/.style={->, draw=dgGrey, line width=0.8pt},
+  dgnote/.style={font=\scriptsize, text=dgRed, align=center},
+  dgband/.style={fill=dgBand, draw=none, rounded corners=3pt},
+  dgbandlabel/.style={font=\scriptsize\bfseries, text=dgGrey, anchor=north west},
+  dgtitle/.style={font=\footnotesize\bfseries},
+}

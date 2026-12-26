@@ -1,0 +1,5 @@
+model,average_precision,chosen_settings
+random forest,0.696,"{'max_depth': None, 'min_samples_leaf': 5}"
+k nearest neighbours,0.666,{'kneighborsclassifier__n_neighbors': 50}
+logistic regression,0.605,-
+decision tree,0.538,{'max_depth': 6}

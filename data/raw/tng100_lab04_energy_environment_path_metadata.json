@@ -1,0 +1,12 @@
+{
+ "created_unix": 1793889471,
+ "n_rows": 16252,
+ "status_path_counts": {
+  "ok": 15915,
+  "merged": 307,
+  "not_in_tree": 19,
+  "skipped_target_snapshot": 11
+ },
+ "runtime_seconds": 2030.9,
+ "sha256": "0517e8e2d0b43e4613628523bc358af413adea50596e9f02bcc7c80fea857032"
+}

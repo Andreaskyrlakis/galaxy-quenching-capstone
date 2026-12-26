@@ -1,0 +1,56 @@
+% Diagram 2: what is measured when (inputs at snapshot 78, label at 84) and the sample selection.
+% Needs diagrams_preamble.tex. Width about 16 cm.
+% Numbers: Lab 01-02 and notebook 01 (audit of 11 Dec 2026); z values from the README and notebook 19.
+\begin{tikzpicture}[dg, x=1cm, y=1cm]
+  % --- time axis: snapshot 72 at x=0, 78 at x=6, 84 at x=12 -----------------
+  \draw[dgarrow, line width=1pt] (-0.4,0) -- (15.2,0) node[right, font=\scriptsize, text=dgGrey, align=left] {cosmic\\ time};
+  \foreach \s/\x/\z in {72/0/0.40, 78/6/0.30, 84/12/0.20} {
+    \draw[dgGrey, line width=1pt] (\x,-0.12) -- (\x,0.12);
+    \node[below=1mm, align=center] at (\x,-0.12) {\textbf{snapshot \s}\\ $z = \z$};
+  }
+  \draw[dgGrey] (14.4,-0.1) -- (14.4,0.1);
+  \node[below=1mm, align=center, text=dgGrey, font=\scriptsize] at (14.4,-0.1) {91 ($z = 0.10$)\\ 2-Gyr check, nb 12};
+  \foreach \x in {7,8,9,10,11} \draw[dgGrey] (\x,-0.07) -- (\x,0.07);
+
+  % 1.02 Gyr span
+  \draw[decorate, decoration={brace, amplitude=4pt}, line width=0.7pt]
+        (6.05,0.25) -- node[above=3pt] {1.02\,Gyr} (11.95,0.25);
+
+  % --- inputs and label ------------------------------------------------------
+  \node[dgbox=4.4cm, anchor=south] (in) at (6,1.55) {\textbf{Inputs, measured at 78}\\[1pt]
+     17 numbers per galaxy: 9 base (mass, gas, sSFR, halo, central or satellite, size, black hole)
+     + 4 black-hole energy + 4 environment};
+  \node[dgfinal=4.2cm, anchor=south] (lab) at (12,1.55) {\textbf{Label, read at 84}\\[1pt]
+     quenched if $\mathrm{sSFR} < 10^{-11}\,\mathrm{yr}^{-1}$\\ (same galaxy, followed in SubLink)};
+  \draw[dgarrow] (in.south) -- (6,0.15);
+  \draw[dgarrow] (lab.south) -- (12,0.98);
+  \node[dgbox=3.3cm, fill=white, anchor=south] (hist) at (1.6,1.55) {\textbf{History 72--78}\\[1pt]
+     tested as extra inputs (nb 12), little gain};
+  \draw[dgarrow, dashed] (hist.south) -- (1.6,0.15);
+
+  % --- the galaxy followed step by step --------------------------------------
+  \foreach \x in {7,...,11} \fill[dgGrey] (\x,0.85) circle (1.3pt);
+  \fill[dgBlue] (6,0.85) circle (3pt);
+  \fill[dgRed] (12,0.85) circle (3pt);
+  \draw[dgGrey, line width=0.5pt] (6.1,0.85) -- (11.9,0.85);
+  \node[font=\scriptsize, text=dgGrey, fill=white, inner sep=1pt] at (9,1.13) {one galaxy, step by step (DescendantID)};
+
+  % --- earlier period used in nb 17 -----------------------------------------
+  \draw[dgGrey, dashed, line width=0.7pt, |-|] (0,-1.25) -- node[below, font=\scriptsize, text=dgGrey, align=center]
+       {earlier period (Lab 05, nb 17): inputs at 72, label at 78,\\ frozen model applied as it is} (6,-1.25);
+
+  % --- sample selection (funnel) --------------------------------------------
+  \begin{scope}[yshift=-3.35cm]
+    \node[dgbox=2.55cm] (f0) at (0.9,0) {\textbf{4,605,119}\\ subhaloes at 78};
+    \node[dgbox=2.75cm, right=5mm of f0] (f1) {\textbf{20,133}\\ real galaxies,\\ $M_\star \ge 10^{9}\,M_\odot$, $\ge$100 star particles};
+    \node[dgbox=2.55cm, right=5mm of f1] (f2) {\textbf{16,252}\\ still forming stars,\\ $\mathrm{sSFR} \ge 10^{-11}\,\mathrm{yr}^{-1}$};
+    \node[dgbox=2.55cm, right=5mm of f2] (f3) {\textbf{15,915}\\ tracked to 84\\ (307 merged, 30 lost)};
+    \node[dgfinal=2.4cm, right=5mm of f3, yshift=4.5mm] (q) {\textbf{1,005 quench}\\ (6.3\,\%)};
+    \node[dgbox=2.4cm, below=1.5mm of q, fill=white] (k) {14,910 keep forming stars};
+    \draw[dgarrow] (f0) -- (f1);
+    \draw[dgarrow] (f1) -- (f2);
+    \draw[dgarrow] (f2) -- (f3);
+    \draw[dgarrow] (f3.east) -- (q.west);
+    \draw[dgarrow] (f3.east) -- (k.west);
+  \end{scope}
+\end{tikzpicture}

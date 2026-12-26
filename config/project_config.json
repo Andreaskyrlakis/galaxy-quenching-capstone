@@ -1,0 +1,85 @@
+{
+  "_comment": "Single source of truth for every choice that affects results. Change values here, never inside notebooks.",
+  "project": {
+    "title": "Predicting Galaxy Quenching with Machine Learning",
+    "signoff_received": true,
+    "signoff_note": "The full extraction refuses to run while this is false."
+  },
+  "simulation": {
+    "name": "TNG100-1",
+    "hubble_h": 0.6774,
+    "initial_snapshot": 78,
+    "target_snapshot": 84,
+    "initial_redshift": 0.2977,
+    "target_redshift": 0.1973,
+    "box_size_ckpc_h": 75000.0
+  },
+  "tng_lab_paths": {
+    "base_path": "/home/tnguser/sims.TNG/TNG100-1/output",
+    "postprocessing_path": "/home/tnguser/sims.TNG/TNG100-1/postprocessing",
+    "sublink_tree_file": "trees/SubLink/tree_extended.hdf5",
+    "offsets_file_pattern": "offsets/offsets_{snap:03d}.hdf5",
+    "work_dir": "/home/tnguser/capstone"
+  },
+  "sample_selection": {
+    "require_subhalo_flag": true,
+    "min_stellar_mass_msun": 1.0e9,
+    "min_star_particles": 100,
+    "initial_ssfr_min_per_yr": 1.0e-11
+  },
+  "target": {
+    "quenched_ssfr_threshold_per_yr": 1.0e-11,
+    "sfr_field": "SubhaloSFR",
+    "include_tracking_status": ["ok"]
+  },
+  "robustness": {
+    "ssfr_thresholds_per_yr": [3.16e-12, 1.0e-11, 3.16e-11],
+    "min_stellar_mass_msun_alternative": 3.16e9,
+    "initial_ssfr_min_alternative_per_yr": 3.16e-11,
+    "alternative_sfr_field": "SubhaloSFRinRad"
+  },
+  "log_floors": {
+    "_comment": "Values added before log10 so that zeros (below resolution) stay finite. Zeros are also flagged in separate indicator columns.",
+    "sfr_msun_per_yr": 1.0e-4,
+    "gas_mass_msun": 1.0e6,
+    "bh_mass_msun": 1.0e5,
+    "bh_accretion_msun_per_yr": 1.0e-8
+  },
+  "extraction": {
+    "batch_size": 500,
+    "known_pairs_file": "tests/fixtures/known_pairs_78_84.json",
+    "pilot_sample_size": 200,
+    "random_seed": 20261102
+  },
+  "history": {
+    "_comment": "Lab 03: main-progenitor history 72-78, mergers at 78 and descendant at 91, for the galaxies of the main table.",
+    "first_snapshot": 72,
+    "long_target_snapshot": 91,
+    "merger_fields": ["NumMergersLastGyr", "NumMajorMergersLastGyr", "NumMinorMergersLastGyr",
+                      "NumMergersLast2Gyr", "NumMajorMergersLast2Gyr", "SnapNumLastMajorMerger"],
+    "batch_size": 500
+  },
+  "other_period": {
+    "_comment": "Lab 05 and notebook 17: the same selection and inputs one period earlier, only scored by the frozen model, never used to tune.",
+    "initial_snapshot": 72,
+    "target_snapshot": 78
+  },
+  "modelling": {
+    "random_seed": 20261102,
+    "test_fraction": 0.2,
+    "n_cv_folds": 5,
+    "group_column": "initial_host_group_id"
+  },
+  "paths": {
+    "raw_table": "data/raw/tng100_quenching_78_84.csv",
+    "raw_metadata": "data/raw/tng100_quenching_78_84_metadata.json",
+    "history_table": "data/raw/tng100_history_72_91.csv",
+    "history_metadata": "data/raw/tng100_history_72_91_metadata.json",
+    "lab04_table": "data/raw/tng100_lab04_energy_environment_path.csv",
+    "lab04_metadata": "data/raw/tng100_lab04_energy_environment_path_metadata.json",
+    "lab05_table": "data/raw/tng100_lab05_72_78.csv",
+    "lab05_metadata": "data/raw/tng100_lab05_72_78_metadata.json",
+    "processed_dir": "data/processed",
+    "figures_dir": "reports/figures"
+  }
+}

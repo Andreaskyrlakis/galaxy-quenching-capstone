@@ -1,0 +1,13 @@
+test,variant,average_precision,chance_level
+2D map,PCA (straight),0.521,
+2D map,"kernel PCA, gamma 0.003",0.52,
+2D map,"kernel PCA, gamma 0.01",0.482,
+2D map,"kernel PCA, gamma 0.03",0.389,
+2D map,"kernel PCA, gamma 0.1",0.19,
+2D map,"kernel PCA, gamma 0.3",0.118,
+new inputs (gradient boosting),9 inputs,0.699,
+new inputs (gradient boosting),9 inputs + PCA + GMM,0.705,
+definition of quenched: threshold,logistic regression,0.605,0.063
+definition of quenched: threshold,gradient boosting,0.699,0.063
+definition of quenched: GMM,logistic regression,0.764,0.104
+definition of quenched: GMM,gradient boosting,0.852,0.104

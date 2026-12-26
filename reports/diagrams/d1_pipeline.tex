@@ -1,0 +1,49 @@
+% Diagram 1: the project pipeline, from the simulation to the report and the game.
+% Needs diagrams_preamble.tex. Width about 16 cm.
+% Numbers: audit of the TNG Lab and of notebooks 00-19 (11 Dec 2026), reports/final_model.json.
+\begin{tikzpicture}[dg, node distance=4mm and 5mm]
+  % --- MPCDF row -----------------------------------------------------------
+  \node[dgbox=3.6cm] (tng) at (0,0) {\textbf{IllustrisTNG100-1}\\[1pt]
+    group catalogues, snapshots 72--91\\ SubLink merger trees (443\,GB)};
+  \node[dgbox=4.5cm, right=7mm of tng] (lab) {\textbf{TNG Lab, Labs 01--05}\\[1pt]
+    select 16,252 galaxies forming\\ stars at 78; follow them to 84:\\ 15,915 tracked\\
+    (14/14 known pairs reproduced)};
+  \node[dgbox=4.3cm, right=7mm of lab] (csv) {\textbf{4 CSV tables}\\[1pt]
+    main 78$\to$84, history 72--78,\\ black-hole energy + environment,\\
+    earlier period 72$\to$78 (SHA-256 checked)};
+  \draw[dgarrow] (tng) -- (lab);
+  \draw[dgarrow] (lab) -- (csv);
+
+  % --- Nuvolos row ---------------------------------------------------------
+  \node[dgbox=2.55cm, below=19mm of tng.south west, anchor=north west] (n01) {\textbf{00--02}\\[1pt]
+    checks, target, split, first look\\[1pt] 1,005 quench (6.3\,\%)};
+  \node[dgbox=2.55cm, right=5mm of n01] (n03) {\textbf{03--13}\\[1pt]
+    compare models and inputs; nested CV grouped by halo};
+  \node[dgfinal=2.55cm, right=5mm of n03] (n14) {\textbf{14: frozen model}\\[1pt]
+    HGB + MLP average\\ AP 0.745\,$\pm$\,0.035};
+  \node[dgexpl=2.55cm, right=5mm of n14] (n15) {\textbf{15--17}\\[1pt]
+    SHAP, survival,\\ earlier period};
+  \node[dgbox=2.55cm, right=5mm of n15, yshift=5mm] (rep) {\textbf{Report}\\ figures from nb 19};
+  \node[dgbox=2.55cm, below=2mm of rep] (game) {\textbf{Game}\\ \emph{Will it switch off?}};
+  \node[dgheld=2.55cm, below=7mm of n14] (n18) {\textbf{18: test set}\\[1pt]
+    3,183 galaxies,\\ scored once};
+
+  \draw[dgarrow] (n01) -- (n03);
+  \draw[dgarrow] (n03) -- (n14);
+  \draw[dgarrow] (n14) -- (n15);
+  \draw[dgarrow] (n15.east) -- (rep.west);
+  \draw[dgarrow] (n15.east) -- (game.west);
+  \draw[dgarrow] (n14) -- node[dgnote, right, xshift=1mm] {once} (n18);
+  \draw[dgarrow, dashed] (n01.south) |- node[dgnote, pos=0.75, below] {held out, split by halo (20\,\%)} (n18.west);
+  \draw[dgarrow] (csv.south) |- node[dgnote, pos=0.75, above] {copied to Nuvolos, checksum re-checked in nb 00} ($(n01.north)+(0,10mm)$) -- (n01.north);
+
+  % --- bands (drawn behind) ------------------------------------------------
+  \coordinate (t1) at ($(tng.north west)+(0,4mm)$);
+  \coordinate (t2) at ($(n01.north west)+(0,5mm)$);
+  \begin{scope}[on background layer]
+    \node[dgband, fit=(tng)(lab)(csv)(t1), inner xsep=3mm, inner ysep=1.5mm] (b1) {};
+    \node[dgbandlabel] at (b1.north west) {TNG servers at MPCDF (data extraction)};
+    \node[dgband, fit=(n01)(n03)(n14)(n15)(rep)(game)(n18)(t2), inner xsep=3mm, inner ysep=1.5mm] (b2) {};
+    \node[dgbandlabel, anchor=north east] at (b2.north east) {Nuvolos: notebooks 00--19 (all models trained here)};
+  \end{scope}
+\end{tikzpicture}

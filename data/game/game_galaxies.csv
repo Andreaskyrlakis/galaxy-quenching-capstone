@@ -1,0 +1,50 @@
+size,gas,wind,place,role,initial_subfind_id,box_galaxies,box_quenched,box_quenched_share,box_mean_model_probability,small_box,log_mass,log_gas_fraction,log_ssfr,is_central,kinetic_mode_on,model_probability,quenched,subfind_id_84
+small,little gas,quiet,alone,typical,639643,71,9,0.1268,0.1001,False,9.196,0.305,-10.37,1,0,0.012,0,655353
+small,little gas,quiet,alone,typical_quencher,683399,71,9,0.1268,0.1001,False,9.147,0.047,-10.728,1,0,0.1617,1,699897
+small,little gas,quiet,orbiting a bigger galaxy,typical,174285,687,173,0.2518,0.2313,False,9.189,0.178,-10.245,0,0,0.0764,0,190699
+small,little gas,quiet,orbiting a bigger galaxy,typical_quencher,224668,687,173,0.2518,0.2313,False,9.182,-0.264,-10.364,0,0,0.2264,1,240363
+small,little gas,blowing wind,orbiting a bigger galaxy,typical,89408,5,2,0.4,0.3964,True,9.165,-0.163,-10.528,0,1,0.276,0,86145
+small,little gas,blowing wind,orbiting a bigger galaxy,typical_quencher,338215,5,2,0.4,0.3964,True,9.03,-0.56,-10.634,0,1,0.6816,1,169982
+small,some gas,quiet,alone,typical,604709,495,0,0.0,0.0021,False,9.227,0.744,-9.796,1,0,0.0003,0,619981
+small,some gas,quiet,orbiting a bigger galaxy,typical,316610,385,7,0.0182,0.0132,False,9.171,0.649,-9.926,0,0,0.0016,0,341740
+small,some gas,quiet,orbiting a bigger galaxy,typical_quencher,109403,385,7,0.0182,0.0132,False,9.102,0.634,-9.546,0,0,0.3047,1,125459
+small,lots of gas,quiet,alone,typical,573486,2392,1,0.0004,0.0008,False,9.168,1.053,-9.773,1,0,0.0009,0,590899
+small,lots of gas,quiet,alone,typical_quencher,602708,2392,1,0.0004,0.0008,False,9.067,1.064,-10.021,1,0,0.0005,1,620213
+small,lots of gas,quiet,orbiting a bigger galaxy,typical,486614,200,1,0.005,0.0022,False,9.148,0.955,-9.681,0,0,0.0005,0,504250
+small,lots of gas,quiet,orbiting a bigger galaxy,typical_quencher,137202,200,1,0.005,0.0022,False,9.076,0.894,-9.586,0,0,0.0425,1,155650
+small,lots of gas,blowing wind,alone,typical,546253,1,0,0.0,0.0006,True,9.26,1.195,-9.672,1,1,0.0006,0,559889
+small,lots of gas,blowing wind,orbiting a bigger galaxy,typical,463245,1,0,0.0,0.0009,True,9.239,1.094,-9.393,0,1,0.0009,0,386599
+medium,little gas,quiet,alone,typical,558491,175,7,0.04,0.0352,False,9.692,0.346,-9.7,1,0,0.0007,0,581271
+medium,little gas,quiet,alone,typical_quencher,563189,175,7,0.04,0.0352,False,9.492,-0.259,-10.857,1,0,0.6357,1,581570
+medium,little gas,quiet,orbiting a bigger galaxy,typical,402958,921,148,0.1607,0.1509,False,9.619,0.075,-9.463,0,0,0.0072,0,421117
+medium,little gas,quiet,orbiting a bigger galaxy,typical_quencher,232636,921,148,0.1607,0.1509,False,9.614,-0.556,-10.882,0,0,0.7489,1,246728
+medium,little gas,blowing wind,alone,typical,548708,6,0,0.0,0.0843,True,9.781,0.478,-10.078,1,1,0.0058,0,564742
+medium,little gas,blowing wind,orbiting a bigger galaxy,typical,89396,35,8,0.2286,0.2013,False,9.782,-0.296,-10.74,0,1,0.2942,0,86117
+medium,little gas,blowing wind,orbiting a bigger galaxy,typical_quencher,89409,35,8,0.2286,0.2013,False,9.692,-0.889,-10.96,0,1,0.7564,1,86141
+medium,some gas,quiet,alone,typical,545316,1328,1,0.0008,0.001,False,9.648,0.723,-9.808,1,0,0.0008,0,560920
+medium,some gas,quiet,alone,typical_quencher,596390,1328,1,0.0008,0.001,False,9.393,0.66,-9.927,1,0,0.0006,1,609777
+medium,some gas,quiet,orbiting a bigger galaxy,typical,459943,289,0,0.0,0.0031,False,9.572,0.616,-9.805,0,0,0.0014,0,485272
+medium,some gas,blowing wind,alone,typical,525084,43,0,0.0,0.0013,False,9.83,0.67,-9.686,1,1,0.0015,0,541837
+medium,some gas,blowing wind,orbiting a bigger galaxy,typical,392648,5,0,0.0,0.0098,True,9.777,0.505,-9.764,0,1,0.0089,0,414386
+medium,lots of gas,quiet,alone,typical,538245,1354,0,0.0,0.0007,False,9.537,0.955,-10.061,1,0,0.001,0,556430
+medium,lots of gas,quiet,orbiting a bigger galaxy,typical,203658,66,0,0.0,0.0015,False,9.516,0.9,-9.256,0,0,0.0022,0,224031
+medium,lots of gas,blowing wind,alone,typical,504788,14,0,0.0,0.0009,True,9.795,0.906,-9.597,1,1,0.0004,0,524426
+large,little gas,quiet,alone,typical,532619,116,0,0.0,0.0061,False,10.034,0.404,-9.767,1,0,0.0016,0,438803
+large,little gas,quiet,orbiting a bigger galaxy,typical,246430,330,34,0.103,0.1169,False,9.991,-0.002,-10.02,0,0,0.0075,0,267290
+large,little gas,quiet,orbiting a bigger galaxy,typical_quencher,209367,330,34,0.103,0.1169,False,9.98,-0.879,-10.836,0,0,0.6985,1,230770
+large,little gas,blowing wind,alone,typical,451408,1014,148,0.146,0.1285,False,10.515,0.355,-9.957,1,1,0.0235,0,476066
+large,little gas,blowing wind,alone,typical_quencher,391061,1014,148,0.146,0.1285,False,10.778,0.226,-10.934,1,1,0.572,1,416829
+large,little gas,blowing wind,orbiting a bigger galaxy,typical,355498,877,200,0.2281,0.208,False,10.329,-0.143,-9.9,0,1,0.0061,0,378047
+large,little gas,blowing wind,orbiting a bigger galaxy,typical_quencher,150021,877,200,0.2281,0.208,False,10.428,-0.676,-10.777,0,1,0.3995,1,558678
+large,some gas,quiet,alone,typical,497376,459,1,0.0022,0.0013,False,10.001,0.667,-9.934,1,0,0.0028,0,519092
+large,some gas,quiet,alone,typical_quencher,495910,459,1,0.0022,0.0013,False,10.0,0.649,-10.288,1,0,0.002,1,507975
+large,some gas,quiet,orbiting a bigger galaxy,typical,413283,41,0,0.0,0.0019,False,9.999,0.563,-9.771,0,0,0.0017,0,434662
+large,some gas,blowing wind,alone,typical,463607,1144,39,0.0341,0.0327,False,10.295,0.618,-9.705,1,1,0.0014,0,482667
+large,some gas,blowing wind,alone,typical_quencher,319934,1144,39,0.0341,0.0327,False,11.026,0.522,-10.556,1,1,0.1798,1,347298
+large,some gas,blowing wind,orbiting a bigger galaxy,typical,398929,47,2,0.0426,0.0263,False,10.208,0.566,-10.138,0,1,0.0076,0,418411
+large,some gas,blowing wind,orbiting a bigger galaxy,typical_quencher,35379,47,2,0.0426,0.0263,False,11.558,0.604,-10.713,0,1,0.2206,1,59886
+large,lots of gas,quiet,alone,typical,483783,84,0,0.0,0.001,False,9.931,0.918,-9.653,1,0,0.001,0,505120
+large,lots of gas,quiet,orbiting a bigger galaxy,typical,302756,3,0,0.0,0.0007,True,9.888,0.971,-9.336,0,0,0.0005,0,323796
+large,lots of gas,blowing wind,alone,typical,431741,120,18,0.15,0.1,False,10.238,0.882,-9.511,1,1,0.0015,0,451841
+large,lots of gas,blowing wind,alone,typical_quencher,150017,120,18,0.15,0.1,False,11.614,1.038,-10.866,1,1,0.5613,1,157552
+large,lots of gas,blowing wind,orbiting a bigger galaxy,typical,23099,2,0,0.0,0.1734,True,11.744,0.867,-10.256,0,1,0.1198,0,34720

@@ -1,0 +1,64 @@
+# Requirements 4.12: no caches, checkpoints, virtual environments or editor settings.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets: the TNG API key lives only in an environment variable, never in a file.
+.env
+*.env
+*secret*
+*api_key*
+*apikey*
+*token*
+
+# Model checkpoints and temporary files from development.
+*.pkl
+*.joblib
+*.ckpt
+*.pt
+*.h5
+checkpoints/
+models/
+*.tmp*
+
+# Literature PDFs: kept locally only (arXiv licence does not allow redistribution).
+docs/literature/pdfs/
+
+# Raw TNG files and Lab batch files: never committed (licence and size).
+*.hdf5
+data/raw/batches/
+data/scratch/
+
+# Galaxy images downloaded from the TNG API: local copy only.
+data/images/
+
+# Galaxy game: Lab renders copied to the PC and heavy web media (published as a release, not in git).
+data/game/lab/
+docs/game/media/
+data/game/lab_pilot/
+data/game/transfer/
+data/game/lab_hd/
+data/game/sharpness_test/
+docs/game/media_sharp/
+docs/game/media_motion/
+data/game/lab_motion/
+data/game/cosmic_web/
+data/game/lab_sharp/
+data/game/hero/hero.jpg
+
+# Physics maps and films from the TNG Lab (src/tng_physics_render.py): heavy, kept local.
+# Committed: report maps, gallery stamps of the selection, slim jellyfish maps (gas, SFR, stars).
+data/physics/film/
+data/physics/group/
+data/physics/films/
+data/physics/transfer/
+data/physics/hero/
